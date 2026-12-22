@@ -3,7 +3,7 @@
 **Machine learning and generative AI | BSc Computer Science (Artificial Intelligence), The British University in Egypt**<br>
 Cairo, Egypt
 
-I build machine learning and generative AI systems end to end: preparing the data, training and testing the model, and serving it through an API. I compare every model with a simple baseline, test it on unseen data, and state its limits as clearly as its results. Each repository below includes its code, results and known limitations.
+I build machine learning and generative AI systems end to end: preparing the data, training and testing the model, and serving it through an API. I test models on data they have not seen, compare them with simple baselines, and report what didn't work as well as what did. Each repository below includes its code and results.
 
 I'm looking for an **entry-level role in machine learning, generative AI, data science or Python development**.
 
