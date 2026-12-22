@@ -1,15 +1,17 @@
 ## Hi, I'm Ziad Ayman 👋
 
-**Computer Science graduate (Artificial Intelligence), The British University in Egypt, 2026**<br>
-Machine learning · Deep learning · LLMs & RAG · Python & web development · Cairo, Egypt
+**Machine learning and generative AI | BSc Computer Science (Artificial Intelligence), The British University in Egypt**<br>
+Cairo, Egypt
 
-I build and evaluate ML systems end to end, from data cleaning and leakage-safe pipelines to fine-tuning deep networks and retrieval-augmented LLM assistants, and I report honestly on what didn't work. I also build full-stack web apps with JavaScript, React and Python back-ends. I'm looking for an **entry-level AI/ML engineering, data, Python or software development role**.
+I build machine learning and generative AI systems end to end: preparing the data, training and testing the model, and serving it through an API. I compare every model with a simple baseline, test it on unseen data, and state its limits as clearly as its results. Each repository below includes its code, results and known limitations.
+
+I'm looking for an **entry-level role in machine learning, generative AI, data science or Python development**.
 
 ### 🔭 Featured projects
 
 | Project | What it is | Stack |
 |---|---|---|
-| [**Hairify**](https://github.com/ZIADAYMAN81/hairify) | Graduation project: EfficientNet-B3 face-shape classifier, **79.2% accuracy, 0.947 AUC** on the official test set (up from 73.0% after fixing a face-cropping bug); FastAPI service on ONNX Runtime in Docker, 19 ms per request on CPU | PyTorch, ONNX Runtime, FastAPI, Docker |
+| [**Hairify**](https://github.com/ZIADAYMAN81/hairify) | Graduation project: EfficientNet-B3 face-shape classifier, **79.2% accuracy, 0.947 AUC** on the official test set (up from 73.0% after retraining, on top of a face-cropping bug fix); FastAPI service on ONNX Runtime in Docker, 19 ms per request on CPU | PyTorch, ONNX Runtime, FastAPI, Docker |
 | [**RAG Docs Assistant**](https://github.com/ZIADAYMAN81/rag-docs-assistant) | Local retrieval-augmented question answering over the scikit-learn User Guide, with cited answers and refusals. Keyword, embedding and hybrid search compared on 200 questions with paired tests: hybrid finds the right passage in the top 5 for **95%**; refuses **20/20** off-topic questions | Ollama (qwen2.5, nomic-embed-text), BM25, FastAPI, Docker |
 | [**SaveFlight**](https://github.com/ZIADAYMAN81/saveflight-secure-airport-platform) | Secure full-stack airport platform: React portal, FastAPI + PostgreSQL API with AES-256-GCM encryption, RBAC for 5 roles, 2FA, signed QR boarding passes; **85 back-end tests** | React, JavaScript, FastAPI, PostgreSQL, Docker, Nginx |
 | [**Distributed Banking (Java RMI)**](https://github.com/ZIADAYMAN81/distributed-banking-rmi) | Accounts sharded across worker servers; every transfer is a two-phase-commit transaction with deadlock-free locking. **42 tests**, including 4,000 concurrent transfers with money exactly conserved | Java, RMI, concurrency, Swing |
