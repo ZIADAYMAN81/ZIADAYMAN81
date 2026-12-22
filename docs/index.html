@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ziad Ayman, machine learning and generative AI</title>
-<meta name="description" content="Portfolio and CV of Ziad Ayman, a Computer Science (Artificial Intelligence) graduate in Cairo who builds and tests machine learning and generative AI systems.">
+<meta name="description" content="Portfolio and CV of Ziad Ayman, a Computer Science (Artificial Intelligence) graduate in Cairo who builds machine learning, generative AI and full-stack web applications.">
 <meta name="theme-color" content="#0b1a36">
 <meta property="og:title" content="Ziad Ayman, machine learning and generative AI">
 <meta property="og:description" content="23 projects with code and measured results, a search engine you can try, and a CV.">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <script>try{document.documentElement.dataset.theme=localStorage.theme||"dark"}catch{}</script>
 </head>
 <body>
@@ -39,7 +39,7 @@
   </nav>
   <div class="hero-text">
     <h1><span>Ziad Ayman builds</span> <span>machine learning</span> <span>systems and tests</span> <span>that they work.</span></h1>
-    <p>Machine learning and generative AI, from Cairo. Open to a first full-time role in Egypt or remote.</p>
+    <p>Machine learning, generative AI and full-stack web development, from Cairo. Open to a first full-time role in Egypt or remote.</p>
     <div class="actions">
       <a class="btn btn-main" href="cv/Ziad_Ayman_CV.pdf" download>Download CV</a>
       <a class="btn" href="#projects">See the projects</a>
@@ -58,16 +58,48 @@
     </div>
     <div class="about-text">
       <h2>I take machine learning from raw data to working software</h2>
-      <p>I'm a Computer Science graduate of The British University in Egypt, specialised in Artificial Intelligence. I've completed a data analyst internship and built 23 projects of my own, covering machine learning, computer vision, natural language processing and generative AI.</p>
+      <p>I'm a Computer Science graduate of The British University in Egypt, specialised in Artificial Intelligence, and I build full-stack web applications as well as models. I've completed a data analyst internship and 23 projects of my own.</p>
       <p>I test models on data they haven't seen, trace a poor result back to its cause, and report the limits as clearly as the successes.</p>
-      <h3>What I can do</h3>
-      <dl class="can">
-        <div><dt>Build and evaluate models</dt><dd>Prepare the data, engineer features, and compare models fairly. My fraud detector catches 87.6% of fraud while flagging 4.8% of payments.</dd></div>
-        <div><dt>Train deep learning models</dt><dd>Work with images and text in PyTorch and TensorFlow. Hairify classifies face shape with 79.2% accuracy on its official test set.</dd></div>
-        <div><dt>Develop generative AI assistants</dt><dd>Connect language models to documents, so answers cite their sources and the assistant can say when the documents don't cover a question.</dd></div>
-        <div><dt>Turn models into software</dt><dd>Serve them through FastAPI and Docker with automated tests, and build the databases and React interfaces an application needs.</dd></div>
-      </dl>
-      <p>I'm looking for a first full-time role in machine learning, generative AI or data science. <a href="https://github.com/ZIADAYMAN81">See all my code on GitHub</a></p>
+      <p>I'm looking for a first full-time role in machine learning, generative AI, data science or full-stack development. <a href="https://github.com/ZIADAYMAN81">See all my code on GitHub</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="path" id="cando">
+  <div class="wrap">
+    <h2>What I can do</h2>
+    <div class="path-grid">
+      <figure class="stage">
+        <canvas id="stage" aria-hidden="true"></canvas>
+        <p class="tip" id="stageTip" hidden></p>
+        <figcaption id="stageCap">1,280 real cars for sale, in no particular order.</figcaption>
+      </figure>
+      <div class="steps">
+        <div class="step">
+          <h3>Data analysis</h3>
+          <p>I collect, clean and explore data with Python, pandas and SQL. For my used-car project I cut 1.6 million raw listings down to 413,083 clean ones.</p>
+        </div>
+        <div class="step">
+          <h3>Machine learning</h3>
+          <p>I build models and test them on data they haven't seen. My used-car model's typical error is 4.7%, about half that of a price-guide approach.</p>
+          <p><a href="https://github.com/ZIADAYMAN81/used-car-price-prediction">Used-car prices on GitHub</a></p>
+        </div>
+        <div class="step">
+          <h3>Deep learning and computer vision</h3>
+          <p>I train neural networks for images and text in PyTorch and TensorFlow. Hairify, my graduation project, sorts faces into five shapes and gets 79.2% right on its official test set.</p>
+          <p><a href="https://github.com/ZIADAYMAN81/hairify">Hairify on GitHub</a></p>
+        </div>
+        <div class="step">
+          <h3>Generative AI and language models</h3>
+          <p>I connect language models to documents, so answers cite their sources. My assistant finds the right passage in its top five for 95% of 200 test questions.</p>
+          <p><a href="https://github.com/ZIADAYMAN81/rag-docs-assistant">RAG Docs Assistant on GitHub</a></p>
+        </div>
+        <div class="step">
+          <h3>Full-stack web development</h3>
+          <p>I build the whole application: React interfaces, FastAPI services and PostgreSQL databases, packaged with Docker. SaveFlight, my airport platform, has role-based access, two-factor sign-in for staff, encrypted passenger data and 85 back-end tests.</p>
+          <p><a href="https://github.com/ZIADAYMAN81/saveflight-secure-airport-platform">SaveFlight on GitHub</a></p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -79,6 +111,10 @@
       <p>This searches the official scikit-learn guide, a manual for a popular machine learning library, using the BM25 search engine I wrote for my RAG Docs Assistant. It finds the passages that best match your words, rather than writing an answer, and runs entirely in your browser.</p>
       <p>The full project adds embedding search and a local language model that writes an answer and cites its sources. On 200 test questions, the right passage was in the top five 95% of the time.</p>
       <p><a href="https://github.com/ZIADAYMAN81/rag-docs-assistant">Read the code and the full results</a></p>
+      <figure class="map">
+        <canvas id="map" aria-hidden="true"></canvas>
+        <figcaption>All 1,280 passages, placed by meaning. Each search lights up its five results.</figcaption>
+      </figure>
     </div>
     <div class="try-app">
       <form id="searchForm" role="search">
@@ -202,7 +238,7 @@
       <div><dt>Data and statistics</dt><dd><ul><li><button type="button" data-in="FOCIAMVL">pandas</button></li><li><button type="button" data-in="WRKB">NumPy</button></li><li><button type="button" data-in="MV">Exploratory data analysis</button></li><li><button type="button" data-in="AHR">Hypothesis testing</button></li><li><button type="button" data-in="HRI">Bootstrap intervals</button></li><li><button type="button" data-in="A">Permutation tests</button></li><li><button type="button" data-in="M">Web scraping</button></li><li><button type="button" data-in="M">BeautifulSoup</button></li><li><button type="button" data-in="FMVL">Matplotlib</button></li><li><button type="button" data-in="FICL">Seaborn</button></li><li><button type="button" data-in="VF">Plotly</button></li><li><button type="button" data-in="FV">Streamlit</button></li><li><button type="button" data-in="FHICL">Jupyter</button></li></ul></dd></div>
       <div><dt>MLOps and deployment</dt><dd><ul><li><button type="button" data-in="FI">MLflow tracking</button></li><li><button type="button" data-in="F">Model registry</button></li><li><button type="button" data-in="F">Drift monitoring</button></li><li><button type="button" data-in="FRHS">Docker</button></li><li><button type="button" data-in="S">Docker Compose</button></li><li><button type="button" data-in="S">Nginx</button></li><li><button type="button" data-in="S">Prometheus</button></li><li><button type="button" data-in="S">Grafana</button></li><li><button type="button" data-in="RFHS">GitHub Actions</button></li><li><button type="button" data-in="RFHS">Continuous integration</button></li></ul></dd></div>
       <div><dt>Databases</dt><dd><ul><li><button type="button" data-in="Z">SQL</button></li><li><button type="button" data-in="Z">T-SQL</button></li><li><button type="button" data-in="Z">SQL Server</button></li><li><button type="button" data-in="S">PostgreSQL</button></li><li><button type="button" data-in="FS">SQLite</button></li><li><button type="button" data-in="S">SQLAlchemy</button></li><li><button type="button" data-in="ZS">Database design</button></li></ul></dd></div>
-      <div><dt>Web development</dt><dd><ul><li><button type="button" data-in="RFHS">FastAPI</button></li><li><button type="button" data-in="W">Flask</button></li><li><button type="button" data-in="RFHSW">REST APIs</button></li><li><button type="button" data-in="RFS">Pydantic</button></li><li><button type="button" data-in="S">React</button></li><li><button type="button" data-in="SW">JavaScript</button></li><li><button type="button" data-in="SW">HTML</button></li><li><button type="button" data-in="SW">CSS</button></li><li><button type="button" data-in="S">JWT sign-in</button></li><li><button type="button" data-in="S">Two-factor authentication</button></li><li><button type="button" data-in="S">Encryption</button></li></ul></dd></div>
+      <div><dt>Full-stack web development</dt><dd><ul><li><button type="button" data-in="RFHS">FastAPI</button></li><li><button type="button" data-in="W">Flask</button></li><li><button type="button" data-in="RFHSW">REST APIs</button></li><li><button type="button" data-in="RFS">Pydantic</button></li><li><button type="button" data-in="S">React</button></li><li><button type="button" data-in="SW">JavaScript</button></li><li><button type="button" data-in="SW">HTML</button></li><li><button type="button" data-in="SW">CSS</button></li><li><button type="button" data-in="S">JWT sign-in</button></li><li><button type="button" data-in="S">Two-factor authentication</button></li><li><button type="button" data-in="S">Encryption</button></li></ul></dd></div>
       <div><dt>Software engineering</dt><dd><ul><li><button type="button" data-in="RFHSOCIP">Python</button></li><li><button type="button" data-in="JTU">Java</button></li><li><button type="button" data-in="X">C++</button></li><li><button type="button" data-in="JTU">Object-oriented programming</button></li><li><button type="button" data-in="XK">Data structures</button></li><li><button type="button" data-in="XK">Algorithms</button></li><li><button type="button" data-in="JT">Distributed systems</button></li><li><button type="button" data-in="JT">Java RMI</button></li><li><button type="button" data-in="T">Concurrency</button></li><li><button type="button" data-in="JTU">Swing</button></li><li><button type="button" data-in="KB">Pygame</button></li><li><button type="button" data-in="X">CMake</button></li><li><button type="button" data-in="RFHS">Git</button></li><li><button type="button" data-in="RFHSCP">pytest</button></li><li><button type="button" data-in="S">Jest</button></li><li><button type="button" data-in="RFSTUX">Unit testing</button></li></ul></dd></div>
     </dl>
     <p class="used" id="used" role="status"></p>
@@ -211,6 +247,7 @@
 </main>
 
 <footer class="contact" id="contact">
+  <canvas id="end" aria-hidden="true"></canvas>
   <div class="wrap">
     <h2>If you're hiring, I'd like to hear from you.</h2>
     <p><a class="mail" href="mailto:ziadayman81@gmail.com">ziadayman81@gmail.com</a></p>
@@ -220,9 +257,9 @@
       <li><a href="cv/Ziad_Ayman_CV.pdf" download>One-page CV</a></li>
       <li><a href="cv/Ziad_Ayman_CV_full.pdf" download>Full CV, 3 pages</a></li>
     </ul>
-    <p class="fine">The search demo uses the scikit-learn User Guide, © the scikit-learn developers, under the <a href="data/LICENSE_scikit-learn.txt">BSD 3-Clause licence</a>.</p>
+    <p class="fine">The search demo uses the scikit-learn User Guide, © the scikit-learn developers, under the <a href="data/LICENSE_scikit-learn.txt">BSD 3-Clause licence</a>. The cars in the animation are cars.com listings <a href="https://huggingface.co/datasets/KTHESAT/usa-used-car-market-cars-com">collected by KTHESAT</a>, under CC BY 4.0.</p>
   </div>
 </footer>
-<script src="app.js" defer></script>
+<script src="app.js?v=3" defer></script>
 </body>
 </html>
