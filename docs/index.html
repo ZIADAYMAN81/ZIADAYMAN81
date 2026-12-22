@@ -70,13 +70,13 @@
   <div class="wrap try-grid">
     <div class="try-intro">
       <h2>Try one of my projects</h2>
-      <p>This searches the official scikit-learn guide, a manual for a popular machine learning library, using the BM25 search engine I wrote for my RAG Docs Assistant. It runs entirely in your browser.</p>
+      <p>This searches the official scikit-learn guide, a manual for a popular machine learning library, using the BM25 search engine I wrote for my RAG Docs Assistant. It finds the passages that best match your words, rather than writing an answer, and runs entirely in your browser.</p>
       <p>The full project adds embedding search and a local language model that writes an answer and cites its sources. On 200 test questions, the right passage was in the top five 95% of the time.</p>
       <p><a href="https://github.com/ZIADAYMAN81/rag-docs-assistant">Read the code and the full results</a></p>
     </div>
     <div class="try-app">
       <form id="searchForm" role="search">
-        <label for="q">Ask about machine learning</label>
+        <label for="q">Search the machine learning guide</label>
         <div class="search-row">
           <input id="q" type="search" autocomplete="off" value="How do I choose the number of clusters?">
           <button class="btn btn-main" type="submit">Search</button>
