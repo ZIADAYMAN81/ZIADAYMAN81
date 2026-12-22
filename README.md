@@ -36,11 +36,12 @@ I build and evaluate ML systems end to end, from data cleaning and leakage-safe 
 ### 🛠️ Tech
 **Languages:** Python · SQL · Java · JavaScript · HTML · CSS · C++<br>
 **Web & deployment:** React · FastAPI · Flask · REST APIs · Docker · Nginx · ONNX Runtime<br>
-**ML / DL:** PyTorch · TensorFlow/Keras · scikit-learn · XGBoost · Hugging Face Transformers · timm · Optuna<br>
+**Generative AI & LLMs:** RAG (BM25, embeddings, hybrid search) · prompt engineering · structured output · LLM evaluation · Ollama · Groq / LLaMA 3.3<br>
+**ML / DL:** PyTorch · TensorFlow/Keras · scikit-learn · XGBoost · Hugging Face Transformers · timm · Optuna · SHAP<br>
 **Data & MLOps:** pandas · NumPy · web scraping · Streamlit · Plotly · matplotlib · seaborn · MLflow · Jupyter · Git<br>
-**Computer vision, NLP & LLMs:** OpenCV · YOLOv8 · FAISS · Word2Vec · RAG (BM25, embeddings, hybrid search) · Ollama · LLM APIs (Groq / LLaMA-3.3)<br>
-**Software engineering:** Java RMI · concurrency · Swing · CMake · automated testing<br>
-**Databases:** SQL Server (T-SQL)
+**Computer vision & NLP:** OpenCV · YOLOv8 · FAISS · Word2Vec · BiLSTM · DistilBERT<br>
+**Software engineering:** object-oriented programming · data structures & algorithms · distributed systems (Java RMI) · concurrency · automated testing · GitHub Actions<br>
+**Databases:** SQL Server (T-SQL) · PostgreSQL
 
 ### 📫 Contact
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-ziad--ayman--ai-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ziad-ayman-ai/) [![Email](https://img.shields.io/badge/Email-ziadayman81%40gmail.com-D14836?logo=gmail&logoColor=white)](mailto:ziadayman81@gmail.com)
