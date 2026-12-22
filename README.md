@@ -5,6 +5,8 @@ Cairo, Egypt
 
 I build machine learning and generative AI systems end to end: preparing the data, training and testing the model, and serving it through an API. I test models on data they have not seen, compare them with simple baselines, and report what didn't work as well as what did. Each repository below includes its code and results.
 
+**Portfolio website with demos you can try and my CV: [ziadayman81.github.io/ZIADAYMAN81](https://ziadayman81.github.io/ZIADAYMAN81/)**
+
 I'm looking for an **entry-level role in machine learning, generative AI, data science or Python development**.
 
 ### 🔭 Featured projects
