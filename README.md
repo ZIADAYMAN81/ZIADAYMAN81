@@ -1,9 +1,9 @@
 ## Hi, I'm Ziad Ayman 👋
 
 **Computer Science graduate (Artificial Intelligence), The British University in Egypt, 2026**<br>
-Machine learning · Deep learning · Python & web development · Cairo, Egypt
+Machine learning · Deep learning · LLMs & RAG · Python & web development · Cairo, Egypt
 
-I build and evaluate ML systems end to end, from data cleaning and leakage-safe pipelines to fine-tuning deep networks and reporting honestly on what didn't work. I also build full-stack web apps with JavaScript, React and Python back-ends. I'm looking for an **entry-level AI/ML engineering, data, Python or software development role**.
+I build and evaluate ML systems end to end, from data cleaning and leakage-safe pipelines to fine-tuning deep networks and retrieval-augmented LLM assistants, and I report honestly on what didn't work. I also build full-stack web apps with JavaScript, React and Python back-ends. I'm looking for an **entry-level AI/ML engineering, data, Python or software development role**.
 
 ### 🔭 Featured projects
 
@@ -38,7 +38,7 @@ I build and evaluate ML systems end to end, from data cleaning and leakage-safe 
 **Web & deployment:** React · FastAPI · Flask · REST APIs · Docker · Nginx · ONNX Runtime<br>
 **ML / DL:** PyTorch · TensorFlow/Keras · scikit-learn · XGBoost · Hugging Face Transformers · timm · Optuna<br>
 **Data & MLOps:** pandas · NumPy · web scraping · Streamlit · Plotly · matplotlib · seaborn · MLflow · Jupyter · Git<br>
-**CV & NLP:** OpenCV · YOLOv8 · FAISS · Word2Vec · RAG (BM25, embeddings, hybrid search) · Ollama · LLM APIs (Groq / LLaMA-3.3)<br>
+**Computer vision, NLP & LLMs:** OpenCV · YOLOv8 · FAISS · Word2Vec · RAG (BM25, embeddings, hybrid search) · Ollama · LLM APIs (Groq / LLaMA-3.3)<br>
 **Software engineering:** Java RMI · concurrency · Swing · CMake · automated testing<br>
 **Databases:** SQL Server (T-SQL)
 
