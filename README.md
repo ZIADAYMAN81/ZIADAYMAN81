@@ -49,3 +49,5 @@ I'm looking for an **entry-level role in machine learning, generative AI, data s
 
 ### 📫 Contact
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-ziad--ayman--ai-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ziad-ayman-ai/) [![Email](https://img.shields.io/badge/Email-ziadayman81%40gmail.com-D14836?logo=gmail&logoColor=white)](mailto:ziadayman81@gmail.com)
+
+**Phone:** +20 155 969 5440
