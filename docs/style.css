@@ -147,6 +147,35 @@ figcaption{margin-top:1rem;font-size:.92rem;line-height:1.5;color:var(--muted);m
 .rung.big .rung-bar i{background:var(--bar-hi)}
 .rung-bar b{position:absolute;right:.7rem;top:50%;translate:0 -50%;font-weight:500;font-variant-numeric:tabular-nums}
 .ladder.go .rung-bar i{width:var(--w)}
+/* before and after, with one line to drag; --at is where the line stands */
+@property --at{syntax:"<percentage>";inherits:true;initial-value:50%}
+.hair{display:grid;grid-template-columns:minmax(0,1fr) 8.2rem;gap:1rem;max-width:calc(62svh + 9.2rem)}
+.wipe{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--track);cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.wipe.glide{transition:--at 1.5s cubic-bezier(.5,0,.15,1)}
+.wipe div{position:absolute;inset:0}
+.wipe img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.was{clip-path:inset(0 calc(100% - var(--at)) 0 0)}
+.wipe span{position:absolute;bottom:.9rem;padding:.15rem .65rem;border-radius:6px;background:#0b1a36d9;color:#fff;font-size:.9rem;font-weight:400}
+.was span{left:.9rem}
+.now span{right:.9rem}
+.wipe input{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.wipe i{position:absolute;inset:0 auto 0 var(--at);width:2px;margin-left:-1px;background:var(--amber)}
+.wipe i svg{position:absolute;left:50%;bottom:17%;width:2.7rem;height:2.7rem;padding:.55rem;translate:-50% 0;border-radius:50%;background:var(--amber);fill:none;stroke:var(--navy);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:scale .25s cubic-bezier(.2,.8,.2,1)}
+.wipe:hover i svg{scale:1.12}
+.wipe input:focus-visible~i svg{outline:3px solid #fff;outline-offset:2px}
+.picks{display:grid;grid-auto-rows:minmax(0,1fr);gap:.8rem;contain:size}
+.picks button{display:flex;flex-direction:column;gap:.4rem;min-width:0;min-height:0;padding:0;border:0;background:none;color:var(--muted);font-size:.9rem;line-height:1.25;text-align:left;cursor:pointer}
+.picks img{flex:1;display:block;width:100%;height:0;min-height:0;object-fit:cover;object-position:50% 14%;border-radius:6px;opacity:.78;box-shadow:0 0 0 0 var(--amber);transition:opacity .25s,box-shadow .25s}
+.picks button:hover{color:var(--ink)}
+.picks button:hover img,.picks [aria-pressed=true] img{opacity:1}
+.picks [aria-pressed=true]{color:var(--ink);font-weight:400}
+.picks [aria-pressed=true] img{box-shadow:0 0 0 3px var(--amber)}
+@media (max-width:1100px){
+  .hair{grid-template-columns:minmax(0,1fr);max-width:clamp(17rem,58svh,30rem)}
+  .picks{contain:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+  .picks img{flex:none;height:auto;aspect-ratio:1}
+}
+@media (max-width:480px),(max-height:480px){.picks{gap:.5rem}.picks button{font-size:.8rem}}
 .toggle{display:inline-flex;margin-top:1.2rem;border:1px solid var(--act);border-radius:var(--r);overflow:hidden}
 .toggle button{border:0;background:none;color:var(--act);padding:.6rem 1rem;font-weight:500;cursor:pointer}
 #fraudText{min-height:5rem;font-weight:400}

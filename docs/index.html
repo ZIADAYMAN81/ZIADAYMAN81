@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..700&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script>try{document.documentElement.dataset.theme=localStorage.theme||"dark"}catch{}</script>
 </head>
 <body>
@@ -138,7 +138,7 @@
 
 <section class="cases" id="projects">
   <div class="wrap">
-    <h2>Three projects in detail</h2>
+    <h2>Four projects in detail</h2>
 
     <article class="case">
       <div class="case-text">
@@ -157,6 +157,29 @@
 
     <article class="case case-flip">
       <div class="case-text">
+        <h3>Hairify Web App</h3>
+        <p>This app shows a person with another hairstyle in their own photo. An image model takes the old hair off and paints the new hair. Everything runs on the user's own computer, so the photo stays there.</p>
+        <p>Left alone, an image model paints somebody else's hair. So I changed its attention layers to look at the person's real hair while it paints, without any extra training. In 14 of 17 test pictures, the new hair came closer to their own texture.</p>
+        <p>I also checked how often it works. A script picked 24 random cases, and I judged them by eye: 15 results looked like real photos, and 17 after I fixed the causes I found. The four shown here aren't from that test. I chose them from 27 pictures painted for this page.</p>
+        <p class="tools">Stable Diffusion, PyTorch, Flask, JavaScript</p>
+        <p><a href="https://github.com/ZIADAYMAN81/hairify-web-app">Hairify Web App on GitHub</a></p>
+      </div>
+      <figure class="case-fig">
+        <div class="hair">
+          <div class="wipe" id="wipe">
+            <div class="now"><img src="hair/bob-after.webp" width="620" height="775" loading="lazy" alt="The same woman with a wavy, chin-length bob in her own colour"><span>After</span></div>
+            <div class="was"><img src="hair/bob-before.webp" width="620" height="775" loading="lazy" alt="Woman with long curly ginger hair and a denim shirt"><span>Before</span></div>
+            <input type="range" min="0" max="100" step="5" value="50" aria-label="Line between the photo before and after">
+            <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></i>
+          </div>
+          <div class="picks" id="picks" role="group" aria-label="Choose a result"></div>
+        </div>
+        <figcaption>Drag the line across the picture, or choose another result. These people don't exist: an image model invented them.</figcaption>
+      </figure>
+    </article>
+
+    <article class="case">
+      <div class="case-text">
         <h3>Fraud Detection System</h3>
         <p>Each square is one payment out of a typical 1,000. About 22 are fraud.</p>
         <div class="toggle" role="group" aria-label="Show payments">
@@ -174,7 +197,7 @@
       </figure>
     </article>
 
-    <article class="case">
+    <article class="case case-flip">
       <div class="case-text">
         <h3>SaveFlight</h3>
         <p>A full-stack airport system where security came first. Passengers search, book and get a boarding pass; staff manage flights from their own dashboards.</p>
@@ -262,6 +285,6 @@
     <p class="fine">The search demo uses the scikit-learn User Guide, © the scikit-learn developers, under the <a href="data/LICENSE_scikit-learn.txt">BSD 3-Clause licence</a>. The cars in the animation are cars.com listings <a href="https://huggingface.co/datasets/KTHESAT/usa-used-car-market-cars-com">collected by KTHESAT</a>, under CC BY 4.0.</p>
   </div>
 </footer>
-<script src="app.js?v=4" defer></script>
+<script src="app.js?v=5" defer></script>
 </body>
 </html>

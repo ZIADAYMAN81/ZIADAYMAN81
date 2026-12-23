@@ -236,6 +236,48 @@ const passageMap = (() => {
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { box.classList.add("go"); o.disconnect(); } }, { threshold: .4 }).observe(box);
 })();
 
+/* ---------------------------------------------------------------- before and after: the old photo lies over the new one, up to the line */
+(() => {
+  const box = $("#wipe"), range = $("input", box), was = $(".was img", box), now = $(".now img", box), picks = $("#picks");
+  // picture, name of the style, and a description of each side for people who can't see it
+  const shots = [
+    ["bob", "Bob cut", "Woman with long curly ginger hair and a denim shirt", "The same woman with a wavy, chin-length bob in her own colour"],
+    ["undercut", "Undercut", "Man with a large round afro and a white T-shirt", "The same man with an undercut: short sides and twists on top"],
+    ["curls", "Chestnut curls", "Woman with long straight blonde hair and a green sweater", "The same woman with chin-length chestnut curls"],
+    ["pixie", "Pixie cut", "Woman with shoulder-length dark brown hair and a grey sweater", "The same woman with a short dark pixie cut and a fringe"],
+  ];
+  const file = (i, side) => `hair/${shots[i][0]}-${side}.webp`;
+  let touched = calm, down = null, want = 0;
+  const put = (v, glide) => {
+    box.classList.toggle("glide", !!glide); box.style.setProperty("--at", v.toFixed(2) + "%"); range.value = v;
+    range.setAttribute("aria-valuetext", `${Math.round(v)}% before, ${Math.round(100 - v)}% after`);
+  };
+  const at = e => { const r = box.getBoundingClientRect(); return clamp((e.clientX - r.x) / r.width) * 100; };
+  const label = i => { was.alt = shots[i][2]; now.alt = shots[i][3]; [...picks.children].forEach((b, n) => b.setAttribute("aria-pressed", String(n === i))); };
+
+  picks.innerHTML = shots.map(([, name], i) => `<button type="button"><img src="${file(i, "after")}" width="640" height="800" loading="lazy" alt="">${name}</button>`).join("");
+  picks.addEventListener("click", async e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const i = want = [...picks.children].indexOf(b), pair = ["before", "after"].map(side => Object.assign(new Image(), { src: file(i, side) }));
+    touched = true; label(i); await Promise.allSettled(pair.map(p => p.decode())); if (want !== i) return;      // a quicker second click wins
+    was.src = pair[0].src; now.src = pair[1].src;
+    if (calm) return put(50); put(100); box.offsetWidth; put(50, true);
+  });
+  box.addEventListener("pointerdown", e => {
+    if (e.button) return; touched = true; down = { x: e.clientX, drag: e.pointerType === "mouse" };
+    if (down.drag) { box.setPointerCapture(e.pointerId); put(at(e)); }
+  });
+  box.addEventListener("pointermove", e => {      // a finger has to move sideways first, so that scrolling past leaves the line alone
+    if (!down) return; if (!down.drag && Math.abs(e.clientX - down.x) > 5) { down.drag = true; box.setPointerCapture(e.pointerId); }
+    if (down.drag) put(at(e));
+  });
+  box.addEventListener("pointerup", e => { if (down && !down.drag) put(at(e), !calm); down = null; });
+  box.addEventListener("pointercancel", () => down = null);
+  range.addEventListener("input", () => { touched = true; put(+range.value); });
+  label(0); put(calm ? 50 : 96);
+  watch(box, v => { if (v && !touched) { touched = true; setTimeout(() => put(50, true), 250); shots.forEach((_, i) => new Image().src = file(i, "before")); } }, { threshold: .55 });
+})();
+
 /* ---------------------------------------------------------------- fraud grid
    Rates from the test period: 2.19% fraud, 4.8% flagged, 40.0% precision, 87.6% recall. */
 (() => {
