@@ -344,6 +344,44 @@ const passageMap = (() => {
   pass.parentElement.addEventListener("pointerleave", () => { put("--rx", "0deg"); put("--ry", "0deg"); put("--shine", 0); });
 })();
 
+/* ---------------------------------------------------------------- pull the plug: what happens to an order when the program dies
+   The rules are those of the real program: an order is written down before it is sent, and an order whose answer is unknown is asked about, never sent again. */
+(() => {
+  const box = $("#crash"), say = $("#crashText"), plug = $("#plug"), steps = [...box.querySelectorAll("li")], count = $("#atExchange"), word = $(".crash-ex span");
+  const start = say.textContent, wait = ms => new Promise(r => setTimeout(r, calm ? Math.min(ms, 900) : ms));
+  let done = 0, turn = 0, chosen = calm, seen = false;      // done: 0 nothing, 1 written down, 2 sent, 3 answer saved
+  const show = busy => {
+    steps.forEach((li, i) => { li.classList.toggle("ok", i < done); li.classList.toggle("on", busy && i === done); });
+    box.classList.toggle("sending", busy && done === 1); box.classList.toggle("asking", busy && done === 2);
+    count.textContent = done > 1 ? 1 : 0; word.textContent = done > 1 ? "order received" : "orders received"; box.classList.toggle("has", done > 1);
+  };
+  const go = async words => {
+    const me = ++turn;
+    while (done < 3) { show(true); await wait(done === 1 ? 1500 : 1700); if (me !== turn) return; done++; show(false); }
+    if (words) say.textContent = words;
+    await wait(3200); if (me !== turn) return;
+    if (chosen) { plug.textContent = "Run it again"; return; }
+    if (seen) { done = 0; go(); }
+  };
+  const back = [
+    ["It's back. It finds no note, so it knows that nothing was sent, and starts from the beginning.", "One order, sent once."],
+    ["It's back. Its note says the order was written down but not sent. It sends it now.", "One order, sent once."],
+    ["It's back. Its note says the order was sent, but not what came of it. So it asks the exchange instead of sending again.", "The exchange already had the order. It is still only one."],
+    ["It's back. Everything was already saved, so there is nothing to repair.", "One order, sent once."],
+  ];
+  plug.addEventListener("click", async () => {
+    if (plug.textContent !== "Pull the plug") { plug.textContent = "Pull the plug"; done = 0; say.textContent = start; return go(); }
+    const me = ++turn, [first, last] = back[done]; chosen = true; plug.disabled = true;
+    show(false); box.classList.add("dead"); say.textContent = "The program is dead. The exchange carries on.";
+    await wait(1900); if (me !== turn) return;
+    box.classList.remove("dead"); say.textContent = first; plug.disabled = false;
+    await wait(3400); if (me !== turn) return;
+    go(last);
+  });
+  show(false);
+  watch(box, v => { seen = v; if (v && !chosen && !turn) go(); else if (v && !chosen && done === 3) { done = 0; go(); } }, { threshold: .5 });
+})();
+
 /* ---------------------------------------------------------------- project list */
 (() => {
   const P = [
@@ -371,12 +409,15 @@ const passageMap = (() => {
     ["Online auction system", "A desktop marketplace with bidding rules, balance holds and automatic settlement. 33 tests.", 2023, "online-auction-system", "Software and web", "Java"],
     ["Prison database", "A 22-table relational database with analytical queries.", 2022, "prison-management-database", "Data", "SQL"],
   ];
+  // no repository name: the code is private, so the row is not a link
+  P.splice(2, 0, ["Automated trading platform", "Runs a practice-money account on a schedule and survives crashes. None of 75 strategy tests passed the rules set in advance.", 2026, null, "Software and web", "Python PyTorch XGBoost scikit-learn pandas"]);
   P.sort((a, b) => b[2] - a[2]);
   const areas = ["All", "Generative AI and language", "Machine learning", "Computer vision", "Data", "Software and web"];
   const tools = ["Python", "PyTorch", "TensorFlow", "scikit-learn", "XGBoost", "pandas", "FastAPI", "Docker", "MLflow", "Java", "JavaScript", "C++", "SQL"];
   const list = $("#list"), fa = $("#filters"), ft = $("#toolFilters"), status = $("#listStatus");
   let area = "All", tool = null;
-  list.innerHTML = P.map(([n, d, y, r], i) => `<li style="view-transition-name:p${i}"><a href="https://github.com/ZIADAYMAN81/${r}"><b>${n}</b><span>${d}</span><time datetime="${y}">${y}</time></a></li>`).join("");
+  list.innerHTML = P.map(([n, d, y, r], i) => { const row = `<b>${n}</b><span>${d}</span><time datetime="${y}">${y}</time>`;
+    return `<li style="view-transition-name:p${i}">${r ? `<a href="https://github.com/ZIADAYMAN81/${r}">${row}</a>` : `<div class="row">${row}</div>`}</li>`; }).join("");
   const items = [...list.children];
   const paint = () => {
     let n = 0;
@@ -453,12 +494,12 @@ const passageMap = (() => {
 
 /* ---------------------------------------------------------------- which projects use a skill */
 (() => {
-  const N = {"R": ["RAG Docs Assistant", "rag-docs-assistant"], "F": ["Fraud Detection", "fraud-detection-mlflow"], "H": ["Hairify", "hairify"], "S": ["SaveFlight", "saveflight-secure-airport-platform"], "O": ["Hotel cancellations", "hotel-cancellation-prediction"], "N": ["Named entity recognition", "ner-bilstm-skipgram"], "C": ["Used car prices", "used-car-price-prediction"], "I": ["Insurance fraud", "insurance-claim-fraud-detection"], "P": ["Smart Study Planner", "smart-study-planner-nlp"], "W": ["Hairify web app", "hairify-web-app"], "L": ["Lightweight networks", "svhn-lightweight-cnn-benchmark"], "A": ["Credit risk audit", "credit-risk-signal-audit"], "B": ["Library robots", "multi-agent-robot-navigation"], "E": ["Satellite land cover", "eurosat-multispectral-classification"], "J": ["Java distributed systems", "java-rmi-distributed-systems"], "M": ["BMW market", "egypt-bmw-market-analysis"], "V": ["Global poverty", "world-bank-poverty-analysis"], "X": ["C++ search", "cpp-search-algorithms"], "D": ["Social distancing", "social-distancing-monitor-yolov8"], "K": ["Connect-6", "connect6-ai"], "T": ["Distributed bank", "distributed-banking-rmi"], "U": ["Online auction", "online-auction-system"], "Z": ["Prison database", "prison-management-database"]};
+  const N = {"Y": ["Automated trading platform", null], "R": ["RAG Docs Assistant", "rag-docs-assistant"], "F": ["Fraud Detection", "fraud-detection-mlflow"], "H": ["Hairify", "hairify"], "S": ["SaveFlight", "saveflight-secure-airport-platform"], "O": ["Hotel cancellations", "hotel-cancellation-prediction"], "N": ["Named entity recognition", "ner-bilstm-skipgram"], "C": ["Used car prices", "used-car-price-prediction"], "I": ["Insurance fraud", "insurance-claim-fraud-detection"], "P": ["Smart Study Planner", "smart-study-planner-nlp"], "W": ["Hairify web app", "hairify-web-app"], "L": ["Lightweight networks", "svhn-lightweight-cnn-benchmark"], "A": ["Credit risk audit", "credit-risk-signal-audit"], "B": ["Library robots", "multi-agent-robot-navigation"], "E": ["Satellite land cover", "eurosat-multispectral-classification"], "J": ["Java distributed systems", "java-rmi-distributed-systems"], "M": ["BMW market", "egypt-bmw-market-analysis"], "V": ["Global poverty", "world-bank-poverty-analysis"], "X": ["C++ search", "cpp-search-algorithms"], "D": ["Social distancing", "social-distancing-monitor-yolov8"], "K": ["Connect-6", "connect6-ai"], "T": ["Distributed bank", "distributed-banking-rmi"], "U": ["Online auction", "online-auction-system"], "Z": ["Prison database", "prison-management-database"]};
   const box = $(".skills"), out = $("#used"); let on = null;
   const show = b => {
     if (!b || b === on) return; on?.classList.remove("on"); on = b; b.classList.add("on");
     const all = [...b.dataset.in], name = b.textContent;
-    out.innerHTML = `<b>${name[0].toUpperCase() + name.slice(1)}</b> in ` + all.map(k => `<a href="https://github.com/ZIADAYMAN81/${N[k][1]}">${N[k][0]}</a>`).join(", ") + (name === "Python" ? " and more" : "");
+    out.innerHTML = `<b>${name[0].toUpperCase() + name.slice(1)}</b> in ` + all.map(k => N[k][1] ? `<a href="https://github.com/ZIADAYMAN81/${N[k][1]}">${N[k][0]}</a>` : N[k][0]).join(", ") + (name === "Python" ? " and more" : "");
     out.classList.add("on"); box.classList.add("pick");
     every.forEach(q => q.classList.toggle("rel", q !== b && all.some(k => q.dataset.in.includes(k))));
   };

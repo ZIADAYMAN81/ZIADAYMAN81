@@ -201,6 +201,36 @@ figcaption{margin-top:1rem;font-size:.92rem;line-height:1.5;color:var(--muted);m
 .pass.bad{animation:shake .35s}
 @keyframes shake{25%{translate:-6px 0}50%{translate:5px 0}75%{translate:-3px 0}}
 
+/* pull the plug */
+.crash{display:grid;grid-template-columns:minmax(0,1.25fr) clamp(2.5rem,7vw,6rem) minmax(0,1fr);border-radius:18px;background:var(--card);color:#fff;filter:drop-shadow(0 18px 28px #0b1a3633);overflow:hidden}
+.crash h4{font-size:1rem;font-weight:400;color:#c0d0ea}
+.crash-prog,.crash-ex{padding:clamp(1.2rem,3vw,2rem)}
+.crash-prog{transition:opacity .25s,filter .25s}
+.crash ol{list-style:none;padding:0;margin-top:1.1rem;display:grid;gap:1.1rem}
+.crash li{display:flex;align-items:center;gap:.8rem;line-height:1.35;color:#c0d0ea;transition:color .3s}
+.crash li::before{content:"";flex:none;width:1.15rem;height:1.15rem;border:2px solid #7f9cc9;border-radius:50%;transition:background .3s,border-color .3s}
+.crash li.on{color:#fff}
+.crash li.on::before{border-color:var(--amber);animation:beat 1s ease-in-out infinite}
+.crash li.ok{color:#fff}
+.crash li.ok::before{border-color:#3fcf95;background:#3fcf95}
+@keyframes beat{50%{box-shadow:0 0 0 .4rem #ffb43d2e}}
+.crash-wire{position:relative;align-self:center;height:2px;background:repeating-linear-gradient(90deg,#7f9cc9 0 4px,#0000 4px 10px)}
+.crash-wire i{position:absolute;top:50%;left:0;width:.9rem;height:.9rem;margin:-.45rem 0 0 -.45rem;border-radius:50%;background:var(--amber);opacity:0}
+.crash.sending .crash-wire i{animation:post 1.4s cubic-bezier(.45,.05,.55,.95)}
+.crash.asking .crash-wire i{background:var(--ice);animation:post 1.5s cubic-bezier(.45,.05,.55,.95) reverse}
+@keyframes post{0%{left:0;opacity:0}15%,85%{opacity:1}100%{left:100%;opacity:0}}
+.crash-ex{border-left:2px dashed #fff6;transition:background .4s}
+.crash-ex p{margin-top:1.1rem;line-height:1.3}
+.crash-ex b{display:block;font-size:clamp(2.6rem,6vw,4rem);font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.crash.has .crash-ex{background:#167a55}
+.crash.dead .crash-prog{opacity:.28;filter:grayscale(1)}
+.crash.dead .crash-prog li::before{animation:none}
+.crash-say{min-height:5.2rem;margin-top:1.4rem;font-weight:400}
+.crash-btn{margin-top:.4rem;border-color:var(--act);color:var(--act)}
+.crash-btn:hover{background:var(--track)}
+.crash-btn:disabled{opacity:.45;cursor:default}
+@media (max-width:480px){.crash{grid-template-columns:minmax(0,1.5fr) 1.6rem minmax(0,1fr)}.crash-prog,.crash-ex{padding:1.1rem .9rem}.crash li{gap:.55rem;font-size:.95rem}.crash-say{min-height:7rem}}
+
 /* Project list */
 .all{padding-block:var(--gap)}
 .all-intro{margin-top:1rem}
@@ -216,7 +246,7 @@ figcaption{margin-top:1rem;font-size:.92rem;line-height:1.5;color:var(--muted);m
 .list{list-style:none;padding:0;margin-top:.8rem}
 .list li{border-top:1px solid var(--line);view-transition-class:row}
 .list li:last-child{border-bottom:1px solid var(--line)}
-.list a{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) 4rem;gap:.3rem 2rem;padding:1.05rem 0;color:inherit;text-decoration:none}
+.list a,.list .row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) 4rem;gap:.3rem 2rem;padding:1.05rem 0;color:inherit;text-decoration:none}
 .list li::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:2px;background:var(--act);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .list li{position:relative;transition:opacity .25s}
 .list b{transition:translate .35s cubic-bezier(.2,.8,.2,1)}
